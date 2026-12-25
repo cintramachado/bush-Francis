@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123b46">
+  <meta name="description" content="Aplicativo de apoio à avaliação da Escala de Catatonia de Bush-Francis.">
+  <title>Escala de Catatonia de Bush-Francis</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Início">
+      <span class="brand-mark" aria-hidden="true">BF</span>
+      <span>Catatonia <strong>Bush–Francis</strong></span>
+    </a>
+    <div class="header-actions">
+      <span class="save-status" id="saveStatus" aria-live="polite">Salvamento automático</span>
+      <button class="button button-ghost" id="printButton" type="button" aria-label="Imprimir ou salvar em PDF">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M6 14h12v7H6z"/></svg>
+        Imprimir
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Instrumento clínico de avaliação</p>
+        <h1>Escala de Catatonia<br>de <em>Bush–Francis</em></h1>
+        <p class="hero-copy">Registre os 23 sinais observados, acompanhe os escores de rastreamento e gravidade e mantenha uma cópia da avaliação.</p>
+      </div>
+      <div class="hero-badge" aria-hidden="true">
+        <span>23</span>
+        <small>itens clínicos</small>
+      </div>
+    </section>
+
+    <section class="notice" aria-label="Orientação de uso">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 10v7M12 7h.01"/></svg>
+      <div>
+        <strong>Orientação para pontuação</strong>
+        <p>Pontue somente sinais claramente presentes e observados no exame. Em caso de dúvida, selecione 0. Retraimento e anormalidades autonômicas também podem ser baseados no prontuário.</p>
+      </div>
+    </section>
+
+    <section class="patient-card" aria-labelledby="patient-title">
+      <div class="section-kicker">
+        <span class="step">01</span>
+        <div>
+          <p>Identificação</p>
+          <h2 id="patient-title">Dados da avaliação</h2>
+        </div>
+      </div>
+      <div class="patient-fields">
+        <label class="field field-patient">
+          <span>Paciente</span>
+          <input id="patientName" name="patientName" type="text" autocomplete="name" placeholder="Nome do paciente">
+        </label>
+        <label class="field">
+          <span>Data</span>
+          <input id="assessmentDate" name="assessmentDate" type="date">
+        </label>
+        <label class="field">
+          <span>Hora</span>
+          <input id="assessmentTime" name="assessmentTime" type="time">
+        </label>
+        <label class="field field-examiner">
+          <span>Examinador</span>
+          <input id="examinerName" name="examinerName" type="text" autocomplete="name" placeholder="Nome do examinador">
+        </label>
+      </div>
+    </section>
+
+    <div class="assessment-layout">
+      <section class="scale-panel" aria-labelledby="scale-title">
+        <div class="section-heading">
+          <div class="section-kicker">
+            <span class="step">02</span>
+            <div>
+              <p>Avaliação</p>
+              <h2 id="scale-title">Sinais clínicos</h2>
+            </div>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Filtrar itens">
+            <button class="toggle-button active" type="button" data-filter="all" aria-pressed="true">Todos <span>23</span></button>
+            <button class="toggle-button" type="button" data-filter="screening" aria-pressed="false">Rastreamento <span>14</span></button>
+          </div>
+        </div>
+        <div class="progress-track" aria-hidden="true"><span id="progressBar"></span></div>
+        <div id="itemsContainer"></div>
+      </section>
+
+      <aside class="summary-card" aria-labelledby="summary-title">
+        <div class="summary-top">
+          <p class="eyebrow">Resultado em tempo real</p>
+          <h2 id="summary-title">Resumo</h2>
+        </div>
+        <div class="score-block score-primary">
+          <div class="score-label">
+            <span>Escore de gravidade</span>
+            <small>Itens 1–23</small>
+          </div>
+          <p><strong id="severityScore">0</strong><span>/ 69</span></p>
+        </div>
+        <div class="score-block">
+          <div class="score-label">
+            <span>Rastreamento</span>
+            <small>Itens presentes (1–14)</small>
+          </div>
+          <p><strong id="screeningScore">0</strong><span>/ 14</span></p>
+        </div>
+        <div class="completion">
+          <span>Preenchimento</span>
+          <strong id="completionText">0 de 23</strong>
+        </div>
+        <div class="summary-message" id="summaryMessage">
+          <span class="status-dot"></span>
+          <p>Selecione os itens para iniciar.</p>
+        </div>
+        <p class="disclaimer">A pontuação apoia a avaliação clínica, mas não substitui julgamento profissional, investigação etiológica ou conduta de emergência.</p>
+        <button class="button button-reset" id="resetButton" type="button">Limpar avaliação</button>
+      </aside>
+    </div>
+
+    <section class="exam-card">
+      <details>
+        <summary>
+          <span class="exam-icon" aria-hidden="true">+</span>
+          <span>
+            <small>Apêndice I</small>
+            <strong>Exame padronizado para catatonia</strong>
+          </span>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+        </summary>
+        <div class="exam-content">
+          <p>As pontuações devem basear-se no comportamento observado durante o exame, exceto retraimento e anormalidade autonômica, que também podem usar o prontuário. Em caso de dúvida, pontue como 0.</p>
+          <ol>
+            <li><strong>Observe e converse.</strong> Avalie atividade, movimentos e fala.</li>
+            <li><strong>Coce a cabeça de maneira exagerada.</strong> Observe ecopraxia.</li>
+            <li><strong>Examine a roda denteada.</strong> Tente reposicionar o braço, alternando força leve e maior, após pedir que o paciente o deixe solto.</li>
+            <li><strong>Teste a obediência passiva.</strong> Peça ao paciente para estender o braço e diga “NÃO me deixe levantar o seu braço”, tentando elevá-lo lentamente.</li>
+            <li><strong>Avalie ambitendência.</strong> Estenda a mão e diga “NÃO aperte a minha mão”.</li>
+            <li><strong>Teste a obediência automática.</strong> Coloque a mão no bolso e peça que a língua seja colocada para fora.</li>
+            <li><strong>Verifique o reflexo de preensão.</strong></li>
+            <li><strong>Consulte as últimas 24 horas.</strong> Revise ingestão oral, sinais vitais e incidentes.</li>
+            <li><strong>Observe indiretamente.</strong> Repita brevemente a observação ao longo do dia.</li>
+          </ol>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Escala Bush–Francis · Apoio à avaliação clínica</p>
+    <p>Os dados ficam armazenados somente neste dispositivo.</p>
+  </footer>
+
+  <dialog id="resetDialog">
+    <form method="dialog">
+      <div class="dialog-icon" aria-hidden="true">↺</div>
+      <h2>Limpar esta avaliação?</h2>
+      <p>Todos os itens selecionados e os dados do paciente serão removidos deste dispositivo.</p>
+      <div class="dialog-actions">
+        <button class="button button-ghost" value="cancel">Cancelar</button>
+        <button class="button button-danger" id="confirmReset" value="confirm">Limpar tudo</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
